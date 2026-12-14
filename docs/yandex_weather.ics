@@ -4,57 +4,15 @@ PRODID:-//Yandex Weather ICS//RU
 X-WR-CALNAME:Яндекс Погода
 X-WR-TIMEZONE:Europe/Moscow
 BEGIN:VEVENT
-SUMMARY:ВЕЧЕР 🌨️  Небольшой снег -4°C
-DTSTART;TZID=Europe/Moscow:20261214T180000
-DTEND;TZID=Europe/Moscow:20261214T210000
-UID:yandex-weather-2026121418@github-actions
-DESCRIPTION:Время прогноза: 18:00\nОщущается как:
-  -10°C\nОсадки: 90% 0.1мм\nВетер: ЮВ 4.5 (9.1) м/с\nВл
- ажность: 88%\nУФ индекс: 0
+SUMMARY:-3/-7°C 🌨️  Небольшой снег
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+UID:yandex-weather-2026-12-14@github-actions
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:НОЧЬ 🌨️  Небольшой снег -6°C
-DTSTART;TZID=Europe/Moscow:20261214T230000
-DTEND;TZID=Europe/Moscow:20261214T050000
-UID:yandex-weather-2026121423@github-actions
-DESCRIPTION:Время прогноза: 23:00\nОщущается как:
-  -11°C\nОсадки: 0%\nВетер: Ю 3 (5.8) м/с\nВлажност
- ь: 89%\nУФ индекс: 0
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:ДЕНЬ 🌨️  Небольшой снег -6°C
-DTSTART;TZID=Europe/Moscow:20261215T120000
-DTEND;TZID=Europe/Moscow:20261215T170000
-UID:yandex-weather-2026121512@github-actions
-DESCRIPTION:Время прогноза: 12:00\nОщущается как:
-  -10°C\nОсадки: 0%\nВетер: В 2.4 (5.1) м/с\nВлажнос
- ть: 93%\nУФ индекс: 0
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:ВЕЧЕР ☁️  Пасмурно -8°C
-DTSTART;TZID=Europe/Moscow:20261215T180000
-DTEND;TZID=Europe/Moscow:20261215T210000
-UID:yandex-weather-2026121518@github-actions
-DESCRIPTION:Время прогноза: 18:00\nОщущается как:
-  -12°C\nОсадки: 0%\nВетер: З 1.7 (3) м/с\nВлажност
- ь: 98%\nУФ индекс: 0
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:УТРО ❄️  Снег -6°C
-DTSTART;TZID=Europe/Moscow:20261215T060000
-DTEND;TZID=Europe/Moscow:20261215T110000
-UID:yandex-weather-2026121506@github-actions
-DESCRIPTION:Время прогноза: 06:00\nОщущается как:
-  -11°C\nОсадки: 0%\nВетер: В 3.2 (6.5) м/с\nВлажнос
- ть: 93%\nУФ индекс: 0
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:НОЧЬ ❄️  Снег -5°C
-DTSTART;TZID=Europe/Moscow:20261215T220000
-DTEND;TZID=Europe/Moscow:20261215T050000
-UID:yandex-weather-2026121522@github-actions
-DESCRIPTION:Время прогноза: 22:00\nОщущается как:
-  -10°C\nОсадки: 0%\nВетер: ЮВ 3.5 (7.1) м/с\nВлажно
- сть: 91%\nУФ индекс: 0
+SUMMARY:-5/-5°C ❄️  Снег
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+UID:yandex-weather-2026-12-15@github-actions
 END:VEVENT
 END:VCALENDAR
