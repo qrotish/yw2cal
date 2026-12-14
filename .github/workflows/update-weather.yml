@@ -1,0 +1,39 @@
+name: Update Yandex Weather ICS
+
+on:
+  schedule:
+    # Запуск в 04:00 и 16:00 UTC (05:00 и 17:00 по Москве)
+    - cron: '0 4,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate ICS
+        env:
+          YANDEX_WEATHER_KEY: ${{ secrets.YANDEX_WEATHER_KEY }}
+          WEATHER_LAT: ${{ vars.WEATHER_LAT }}
+          WEATHER_LON: ${{ vars.WEATHER_LON }}
+        run: python yw2cal.py
+
+      - name: Commit and push updated calendar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add docs/yandex_weather.ics
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update weather forecast" && git push)
