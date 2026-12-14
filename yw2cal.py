@@ -71,8 +71,6 @@ forecasts = j["forecasts"]
 
 tz = ZoneInfo(tz_name)
 now = datetime.now(tz)
-cutoff_start = now - timedelta(hours=4)  # оставляем недавнюю точку текущего дня
-cutoff_end = now + timedelta(hours=44)  # запас на следующие сутки
 
 cal = Calendar()
 cal.add("prodid", "-//Yandex Weather ICS//RU")
@@ -80,61 +78,20 @@ cal.add("version", "2.0")
 cal.add("x-wr-calname", "Яндекс Погода")
 cal.add("x-wr-timezone", tz_name)
 
-for day in forecasts:
-    daydate = datetime.fromisoformat(day["date"]).astimezone(tz)
-    
-    for n,p in day["parts"].items():
+for f in forecasts:
+    daydate = datetime.fromisoformat(f["date"]).date()
+    day_short = f["parts"]["day_short"]
+    temp = day_short["temp"]
+    temp_night = f["parts"]["night_short"]["temp"]
+    raw_cond = day_short["condition"]
+    condition = CONDITIONS.get(raw_cond, raw_cond)
 
-        name = PARTS.get(n)
-        if not name:
-            continue
-
-        hours = p["_source"].split(",")
-        forecast_start = daydate + timedelta(hours=int(hours[0]), seconds=-tz_offset)
-        if not (cutoff_start <= forecast_start <= cutoff_end):
-            continue
-
-        forecast_end = daydate + timedelta(hours=int(hours[-1]), seconds=-tz_offset)
-
-        temp = p["temp_avg"]
-        raw_cond = p["condition"]
-        condition = CONDITIONS.get(raw_cond, raw_cond)
-
-        feels_like = p["feels_like"]
-        raw_dir = p.get("wind_dir", "c")
-        wind_dir = DIRECTION.get(raw_dir, raw_dir)
-        wind_speed = p.get("wind_speed", 0.0)
-        wind_gust = p.get("wind_gust", 0.0)
-        if wind_speed > 0.0 or wind_gust > 0.0:
-            wind = f"{wind_dir} {wind_speed}{f' ({wind_gust})' if wind_gust > 0.0 else ''} м/с"
-        else:
-            wind = wind_dir
-        humidity = p.get("humidity", 0)
-        uv_index = p.get("uv_index", 0)
-        prec_prob = p.get("prec_prob", 0)
-        prec_mm = p.get("prec_mm", 0)
-        prec = f"{prec_prob}%{f' {prec_mm}мм' if prec_mm > 0 else ''}"
-
-        summary = f"{name} {condition} {temp:+}°C"
-        description = "\n".join([
-            f"Время прогноза: {forecast_start.strftime('%H:%M')}",
-            f"Ощущается как: {feels_like:+}°C",
-            f"Осадки: {prec}",
-            f"Ветер: {wind}",
-            f"Влажность: {humidity}%",
-            f"УФ индекс: {uv_index}"
-        ])
-
-        #print(summary)
-        #print(description)
-
-        event = Event()
-        event.add("summary", summary)
-        event.add("description", description)
-        event.add("dtstart", forecast_start)
-        event.add("dtend", forecast_end)
-        event.add("uid", f"yandex-weather-{forecast_start.strftime('%Y%m%d%H')}@github-actions")
-        cal.add_component(event)
+    event = Event()
+    event.add("summary", f"{temp:+}/{temp_night:+}°C {condition}")
+    event.add("dtstart", daydate)
+    event.add("dtend", daydate + timedelta(days=1))
+    event.add("uid", f"yandex-weather-{daydate.isoformat()}@github-actions")
+    cal.add_component(event)
 
 os.makedirs("docs", exist_ok=True)
 with open("docs/yandex_weather.ics", "wb") as f:
