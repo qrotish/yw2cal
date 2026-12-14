@@ -80,7 +80,7 @@ cal.add("x-wr-calname", "Яндекс Погода")
 cal.add("x-wr-timezone", tz_name)
 
 for day in forecasts:
-    daydate = datetime.fromisoformat(day["date"]).astimezone(tz)
+    daydate = datetime.fromisoformat(day["date"]) #.astimezone(tz)
     
     for n,p in day["parts"].items():
 
