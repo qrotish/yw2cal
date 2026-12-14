@@ -17,22 +17,22 @@ PARTS = {
 }
 
 CONDITIONS = {
-    "clear": "☀️  Ясно",
-    "partly-cloudy": "⛅  Малая облачность",
-    "cloudy": "🌥️  Облачно с прояснениями",
-    "overcast": "☁️  Пасмурно",
-    "light-rain": "🌦️  Небольшой дождь",
-    "rain": "🌧️  Дождь",
-    "heavy-rain": "⛈️  Сильный дождь",
-    "showers": "🌧️  Ливень",
-    "wet-snow": "🌨️  Дождь со снегом",
-    "light-snow": "🌨️  Небольшой снег",
-    "snow": "❄️  Снег",
-    "snow-showers": "❄️  Снегопад",
-    "hail": "🧊  Град",
-    "thunderstorm": "⚡  Гроза",
-    "thunderstorm-with-rain": "⛈️  Дождь с грозой",
-    "thunderstorm-with-hail": "⛈️  Гроза с градом",
+    "clear": "☀️ Ясно",
+    "partly-cloudy": "⛅ Малая облачность",
+    "cloudy": "🌥️ Облачно с прояснениями",
+    "overcast": "☁️ Пасмурно",
+    "light-rain": "🌦️ Небольшой дождь",
+    "rain": "🌧️ Дождь",
+    "heavy-rain": "⛈️ Сильный дождь",
+    "showers": "🌧️ Ливень",
+    "wet-snow": "🌨️ Дождь со снегом",
+    "light-snow": "🌨️ Небольшой снег",
+    "snow": "❄️ Снег",
+    "snow-showers": "❄️ Снегопад",
+    "hail": "🧊 Град",
+    "thunderstorm": "⚡ Гроза",
+    "thunderstorm-with-rain": "⛈️ Дождь с грозой",
+    "thunderstorm-with-hail": "⛈️ Гроза с градом",
 }
 
 DIRECTION = {
@@ -90,6 +90,8 @@ for f in forecasts:
     event.add("summary", f"{temp:+}/{temp_night:+}°C {condition}")
     event.add("dtstart", daydate)
     event.add("dtend", daydate + timedelta(days=1))
+    event.add('transp', 'TRANSPARENT')
+    event.add('X-MICROSOFT-CDO-BUSYSTATUS', 'FREE')
     event.add("uid", f"yandex-weather-{daydate.isoformat()}@github-actions")
     cal.add_component(event)
 
