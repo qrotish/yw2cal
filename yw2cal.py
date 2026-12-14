@@ -66,6 +66,7 @@ j = r.json()
 #    j = json.load(f)
 
 tz_name = j["info"]["tzinfo"]["name"]
+tz_offset = j["info"]["tzinfo"]["offset"]
 forecasts = j["forecasts"]
 
 tz = ZoneInfo(tz_name)
@@ -80,7 +81,7 @@ cal.add("x-wr-calname", "Яндекс Погода")
 cal.add("x-wr-timezone", tz_name)
 
 for day in forecasts:
-    daydate = datetime.fromisoformat(day["date"]) #.astimezone(tz)
+    daydate = datetime.fromisoformat(day["date"]).astimezone(tz)
     
     for n,p in day["parts"].items():
 
@@ -89,11 +90,11 @@ for day in forecasts:
             continue
 
         hours = p["_source"].split(",")
-        forecast_start = daydate + timedelta(hours=int(hours[0]))
+        forecast_start = daydate + timedelta(hours=int(hours[0]), seconds=-tz_offset)
         if not (cutoff_start <= forecast_start <= cutoff_end):
             continue
 
-        forecast_end = daydate + timedelta(hours=int(hours[-1]))
+        forecast_end = daydate + timedelta(hours=int(hours[-1]), seconds=-tz_offset)
 
         temp = p["temp_avg"]
         raw_cond = p["condition"]
