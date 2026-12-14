@@ -29,7 +29,7 @@ jobs:
           YANDEX_WEATHER_KEY: ${{ secrets.YANDEX_WEATHER_KEY }}
           WEATHER_LAT: ${{ secrets.YANDEX_WEATHER_LAT }}
           WEATHER_LON: ${{ secrets.YANDEX_WEATHER_LON }}
-        run: python generate_weather.py
+        run: python yw2cal.py
 
       - name: Commit and push updated calendar
         run: |
