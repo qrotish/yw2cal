@@ -4,7 +4,7 @@ PRODID:-//Yandex Weather ICS//RU
 X-WR-CALNAME:Яндекс Погода
 X-WR-TIMEZONE:Europe/Moscow
 BEGIN:VEVENT
-SUMMARY:+1/+1°C 🌨️ Дождь со снегом
+SUMMARY:+1/+1°C ☁️ Пасмурно
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 UID:yandex-weather-2026-12-19@github-actions
