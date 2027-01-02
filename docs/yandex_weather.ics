@@ -4,7 +4,7 @@ PRODID:-//Yandex Weather ICS//RU
 X-WR-CALNAME:Яндекс Погода
 X-WR-TIMEZONE:Europe/Moscow
 BEGIN:VEVENT
-SUMMARY:-1/-1°C 🌨️ Дождь со снегом
+SUMMARY:-1/-1°C ❄️ Снег
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 UID:yandex-weather-2027-01-02@github-actions
@@ -12,7 +12,7 @@ TRANSP:TRANSPARENT
 X-MICROSOFT-CDO-BUSYSTATUS:FREE
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:+2/-3°C 🌨️ Дождь со снегом
+SUMMARY:+1/-3°C 🌨️ Дождь со снегом
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 UID:yandex-weather-2027-01-03@github-actions
